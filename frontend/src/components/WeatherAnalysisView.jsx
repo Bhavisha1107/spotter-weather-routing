@@ -53,8 +53,8 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
       >
         <defs>
           <linearGradient id="windAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.03" />
           </linearGradient>
         </defs>
 
@@ -91,7 +91,7 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
         <path
           d={linePath}
           fill="none"
-          stroke="#2dd4bf"
+          stroke="#38bdf8"
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
@@ -107,7 +107,7 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
               cy={cy}
               r="4"
               fill={meta.color}
-              stroke="#07131a"
+              stroke="#070e1a"
               strokeWidth="1.5"
             >
               <title>

@@ -60,7 +60,7 @@ export default function RouteForm({
           }
         : {
             tag: "Standard Load (≤ 30,000 lb)",
-            color: "#2dd4bf",
+            color: "#38bdf8",
             hint: "Standard wind, rain, and snow thresholds apply.",
           };
 

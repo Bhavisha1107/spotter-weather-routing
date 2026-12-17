@@ -18,17 +18,17 @@ import {
   formatUtcTimestamp,
 } from "../utils/riskEngine";
 
-// Distinct high-contrast corridor colors visible on both Dark & Light basemaps
-const ROUTE_COLORS = ["#2dd4bf", "#38bdf8", "#a78bfa"];
+// Distinct high-contrast weather-corridor colors visible on both Dark & Light basemaps
+const ROUTE_COLORS = ["#38bdf8", "#a78bfa", "#22d3ee"];
 
 const BASEMAPS = {
   dark: {
-    label: "Tactical Dark",
+    label: "Storm Radar Dark",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
   light: {
-    label: "Highway Light",
+    label: "Daylight Sky",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
@@ -44,7 +44,7 @@ function createPinIcon(label, bgColor, ringColor) {
   });
 }
 
-const ORIGIN_ICON = createPinIcon("A", "#0f172a", "#2dd4bf");
+const ORIGIN_ICON = createPinIcon("A", "#070e1a", "#38bdf8");
 const DEST_ICON = createPinIcon("B", "#f43f5e", "#ffffff");
 
 function FitBoundsController({ route }) {
@@ -281,7 +281,7 @@ export default function RouteMap({
                 center={[cp.lat, cp.lng]}
                 radius={level === "No Travel" || level === "Severe" ? 8.5 : 6.5}
                 pathOptions={{
-                  color: "#091821",
+                  color: "#070e1a",
                   weight: 2,
                   fillColor: meta.color,
                   fillOpacity: 0.96,

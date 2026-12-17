@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { RISK_META, formatDurationSeconds } from "../utils/riskEngine";
 
-const ROUTE_COLORS = ["#2dd4bf", "#38bdf8", "#a78bfa"];
+const ROUTE_COLORS = ["#38bdf8", "#a78bfa", "#22d3ee"];
 
 export default function RouteComparisonCards({
   routes,
@@ -166,7 +166,7 @@ export default function RouteComparisonCards({
                     className="mono-num"
                     style={{
                       color:
-                        sum.no_travel_checkpoints > 0 ? "#f43f5e" : "#2dd4bf",
+                        sum.no_travel_checkpoints > 0 ? "#f43f5e" : "#4ade80",
                     }}
                   >
                     {sum.no_travel_checkpoints ?? 0} /{" "}

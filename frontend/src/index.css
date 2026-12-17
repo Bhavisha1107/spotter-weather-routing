@@ -3,19 +3,24 @@
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
   --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --bg-canvas: #07131a;
-  --bg-surface: #0d1f29;
-  --bg-elevated: #122936;
-  --bg-input: #08161e;
+  /* Atmospheric Weather-Tracking Palette */
+  --bg-canvas: #070e1a;
+  --bg-sidebar: #050a14;
+  --bg-surface: #0e1a2e;
+  --bg-elevated: #152540;
+  --bg-input: #091324;
+  --bg-radar-bar: #0a1526;
 
-  --border-subtle: rgba(148, 163, 184, 0.22);
-  --border-focus: #2dd4bf;
+  --border-subtle: rgba(148, 179, 214, 0.2);
+  --border-focus: #38bdf8;
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
 
-  --accent-teal: #2dd4bf;
+  --accent-sky: #38bdf8;
+  --accent-azure: #0ea5e9;
+  --accent-indigo: #818cf8;
   --accent-coral: #f43f5e;
 
   font-family: var(--font-sans);
@@ -50,10 +55,14 @@ body,
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(10, 21, 38, 0.55);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+  background: rgba(148, 179, 214, 0.28);
   border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
 }
