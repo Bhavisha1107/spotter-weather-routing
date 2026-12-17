@@ -12,8 +12,36 @@
       rel="stylesheet"
     />
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="margin:0;background:#130b24;">
+    <div id="root">
+      <!-- Pre-hydration Spotter Logo shown immediately while JS bundle loads -->
+      <div
+        style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(155deg,#130b24 0%,#191336 52%,#0e1f33 100%);color:#ffffff;font-family:Inter,sans-serif;"
+      >
+        <svg width="88" height="88" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bootBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ec4899"/>
+              <stop offset="52%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bootBg)"/>
+          <rect x="4.5" y="4.5" width="55" height="55" rx="14" fill="#150d29" fill-opacity="0.9"/>
+          <path d="M39 14C45.6274 14 51 19.3726 51 26" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M39 20C42.3137 20 45 22.6863 45 26" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="13" y="31" width="21" height="12" rx="3" fill="#ffffff"/>
+          <path d="M35 34H42.5C44.2 34 45.7 35.1 46.2 36.7L47.5 40.5C47.8 41.8 46.8 43 45.5 43H35V34Z" fill="#e2d9f3"/>
+          <circle cx="20" cy="45" r="3.4" fill="#22d3ee"/>
+          <circle cx="41" cy="45" r="3.4" fill="#ec4899"/>
+          <circle cx="15" cy="17" r="2.6" fill="#ec4899"/>
+          <circle cx="22.5" cy="17" r="2.6" fill="#a855f7"/>
+          <circle cx="30" cy="17" r="2.6" fill="#22d3ee"/>
+        </svg>
+        <div style="font-weight:800;font-size:24px;letter-spacing:-0.02em;">Spotter</div>
+        <div style="font-size:13px;color:#cbd5e1;">Loading Weather-Aware Truck Routing...</div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

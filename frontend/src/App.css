@@ -2,6 +2,108 @@
    SPOTTER — VIBRANT AURORA WEATHER TRACKING + TOP MENU BAR LAYOUT
    ========================================================================== */
 
+/* Branded Launch Splash Overlay */
+.launch-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      circle at 25% 20%,
+      rgba(236, 72, 153, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(34, 211, 238, 0.2),
+      transparent 45%
+    ),
+    linear-gradient(155deg, #130b24 0%, #191336 52%, #0e1f33 100%);
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.launch-splash.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.launch-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.splash-logo-ring {
+  padding: 12px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  box-shadow: 0 0 42px rgba(168, 85, 247, 0.35);
+  animation: splashPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes splashPulse {
+  from {
+    transform: scale(0.98);
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.28);
+  }
+  to {
+    transform: scale(1.03);
+    box-shadow: 0 0 48px rgba(34, 211, 238, 0.38);
+  }
+}
+
+.splash-brand-title {
+  margin: 18px 0 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(90deg, #ffffff 25%, #f472b6 65%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash-brand-subtitle {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.splash-progress-track {
+  width: 210px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.splash-progress-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #22d3ee);
+  transform-origin: left;
+  animation: splashProgress 0.95s ease-out forwards;
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .app-shell {
   display: flex;
   flex-direction: column;

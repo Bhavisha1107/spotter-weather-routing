@@ -14,6 +14,7 @@ import { evaluateRoutesAtForecastHour } from "./utils/riskEngine";
 
 import NavbarMenu from "./components/NavbarMenu";
 import SpotterLogo from "./components/SpotterLogo";
+import LaunchSplash from "./components/LaunchSplash";
 import RouteForm from "./components/RouteForm";
 import RecommendationBanner from "./components/RecommendationBanner";
 import RouteMap from "./components/RouteMap";
@@ -96,6 +97,18 @@ export default function App() {
   const [sliderMode, setSliderMode] = useState("eta");
   const [sliderHour, setSliderHour] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  // Brief branded logo splash bridging initial app load -> dashboard
+  const [splashState, setSplashState] = useState("visible"); // "visible" | "fading" | "hidden"
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashState("fading"), 950);
+    const hideTimer = setTimeout(() => setSplashState("hidden"), 1350);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
 
   const refreshHealth = async () => {
     try {
@@ -350,6 +363,10 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {splashState !== "hidden" && (
+        <LaunchSplash fadingOut={splashState === "fading"} />
+      )}
+
       <NavbarMenu
         activeTab={activeTab}
         onSelectTab={setActiveTab}
