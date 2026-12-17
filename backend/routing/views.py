@@ -26,7 +26,7 @@ def api_status(request):
             "status": "online",
             "service": "Spotter Weather-Aware Truck Routing API",
             "ors_configured": ors_configured,
-            "weather_provider": "Open-Meteo Hourly Forecast API",
+            "weather_provider": "Open-Meteo + MET Norway Hourly Forecast API",
         }
     )
 

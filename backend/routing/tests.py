@@ -1,6 +1,7 @@
 """Comprehensive tests for Spotter risk rules, checkpoints, recommender, and API views."""
 
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from django.test import TestCase
 from rest_framework.test import APIClient
@@ -14,6 +15,7 @@ from .services.risk_engine import (
     classify_snow_risk,
     classify_wind_risk,
 )
+from .services.weather_client import _parse_met_no_payload, enrich_routes_with_weather
 
 
 class RiskThresholdsTests(TestCase):
@@ -224,3 +226,61 @@ class ApiEndpointsTests(TestCase):
         )
         self.assertEqual(rec_resp.status_code, 200)
         self.assertEqual(rec_resp.json()["recommended_route_id"], 1)
+
+
+class WeatherFallbackTests(TestCase):
+    def test_met_no_parser_and_open_meteo_429_fallback(self):
+        base = datetime(2026, 12, 17, 17, 0, tzinfo=timezone.utc)
+        met_payload = {
+            "properties": {
+                "timeseries": [
+                    {
+                        "time": "2026-12-17T17:00:00Z",
+                        "data": {
+                            "instant": {
+                                "details": {
+                                    "air_temperature": 1.0,
+                                    "wind_speed": 10.0,
+                                }
+                            },
+                            "next_1_hours": {
+                                "summary": {"symbol_code": "rain"},
+                                "details": {"precipitation_amount": 2.54},
+                            },
+                        },
+                    }
+                ]
+            }
+        }
+        parsed = _parse_met_no_payload(met_payload)
+        slot = parsed["by_iso"]["2026-12-17T17:00:00+00:00"]
+        self.assertAlmostEqual(slot["wind_mph"], 22.37, places=1)
+        self.assertAlmostEqual(slot["rain_in_hr"], 0.1, places=2)
+        self.assertEqual(slot["snow_in_hr"], 0.0)
+
+        routes = [
+            {
+                "id": 1,
+                "checkpoints": [
+                    {
+                        "checkpoint_number": 1,
+                        "lat": 41.88,
+                        "lng": -87.63,
+                        "eta_utc": "2026-12-17T17:00:00+00:00",
+                    }
+                ],
+            }
+        ]
+        with patch(
+            "routing.services.weather_client._fetch_open_meteo_batch",
+            return_value={(41.88, -87.63): {"error": "429 rate limit"}},
+        ), patch(
+            "routing.services.weather_client._fetch_met_no_single",
+            return_value=parsed,
+        ):
+            res = enrich_routes_with_weather(routes, slider_base_utc=base)
+
+        cp_weather = res["routes"][0]["checkpoints"][0]["weather"]
+        self.assertTrue(cp_weather["available"])
+        self.assertAlmostEqual(cp_weather["wind_mph"], 22.37, places=1)
+        self.assertIsNotNone(res["routes"][0]["checkpoints"][0]["slider_series"][0])
