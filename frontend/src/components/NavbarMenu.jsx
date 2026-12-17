@@ -81,25 +81,8 @@ export default function NavbarMenu({
   return (
     <header className="top-menubar-shell">
       <div className="top-menubar-inner" ref={menuWrapperRef}>
+        {/* Left: App Logo & Brand */}
         <div className="menubar-left">
-          {/* Clickable Menu Button that reveals all 5 menus */}
-          <button
-            type="button"
-            className={`menu-trigger-btn ${menuOpen ? "open" : ""}`}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="spotter-nav-dropdown"
-            aria-label="Toggle navigation menu"
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-            <span>Menu</span>
-            <ChevronDown
-              size={15}
-              className={`menu-chevron ${menuOpen ? "rotated" : ""}`}
-            />
-          </button>
-
-          {/* App Logo & Brand */}
           <button
             type="button"
             className="menubar-brand-btn"
@@ -118,14 +101,34 @@ export default function NavbarMenu({
           </button>
         </div>
 
-        <div className="menubar-right">
-          <span className="active-view-pill">{activeItem.label}</span>
+        {/* Center: API Status */}
+        <div className="menubar-center">
           <div
             className={`system-status ${backendOnline ? "online" : "offline"}`}
           >
             <span className="status-dot" />
             <span>{backendOnline ? "API Online" : "API Offline"}</span>
           </div>
+        </div>
+
+        {/* Right: Active View + Clickable Menu Button */}
+        <div className="menubar-right">
+          <span className="active-view-pill">{activeItem.label}</span>
+          <button
+            type="button"
+            className={`menu-trigger-btn ${menuOpen ? "open" : ""}`}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="spotter-nav-dropdown"
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            <span>Menu</span>
+            <ChevronDown
+              size={15}
+              className={`menu-chevron ${menuOpen ? "rotated" : ""}`}
+            />
+          </button>
         </div>
 
         {/* Dropdown listing the 5 menus */}
