@@ -65,9 +65,9 @@ export default function RouteHistoryView({
                   <span
                     className="risk-pill-sm"
                     style={{
-                      backgroundColor: meta.bg,
-                      color: meta.text,
-                      borderColor: meta.border,
+                      backgroundColor: `${meta.color}24`,
+                      color: meta.color,
+                      borderColor: `${meta.color}66`,
                     }}
                   >
                     Peak: {topRisk}

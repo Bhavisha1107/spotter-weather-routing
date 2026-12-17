@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Menu } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import "./App.css";
 
@@ -13,7 +12,8 @@ import {
 } from "./api/client";
 import { evaluateRoutesAtForecastHour } from "./utils/riskEngine";
 
-import Sidebar from "./components/Sidebar";
+import NavbarMenu from "./components/NavbarMenu";
+import SpotterLogo from "./components/SpotterLogo";
 import RouteForm from "./components/RouteForm";
 import RecommendationBanner from "./components/RecommendationBanner";
 import RouteMap from "./components/RouteMap";
@@ -72,7 +72,6 @@ export default function App() {
   const [history, setHistory] = useState(() => loadSavedHistory());
 
   const [activeTab, setActiveTab] = useState("dashboard");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [formState, setFormState] = useState(() => ({
     origin: "",
@@ -351,40 +350,24 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Sidebar
+      <NavbarMenu
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
         historyCount={history.length}
+        backendOnline={backendHealth.online}
       />
 
       <main className="main-content">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button
-              type="button"
-              className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu size={20} />
-            </button>
-            <div>
-              <h1>{currentHeading.title}</h1>
-              <p>{currentHeading.subtitle}</p>
-            </div>
+        {/* Branded Application Hero Banner: Logo followed directly by Application View */}
+        <section className="app-hero-banner">
+          <div className="app-hero-logo">
+            <SpotterLogo size={54} />
           </div>
-
-          <div
-            className={`system-status ${
-              backendHealth.online ? "online" : "offline"
-            }`}
-          >
-            <span className="status-dot" />
-            <span>{backendHealth.online ? "API Online" : "API Offline"}</span>
+          <div className="app-hero-copy">
+            <h1>{currentHeading.title}</h1>
+            <p>{currentHeading.subtitle}</p>
           </div>
-        </header>
+        </section>
 
         {(activeTab === "dashboard" || activeTab === "planner") && (
           <div className="stacked-workspace">

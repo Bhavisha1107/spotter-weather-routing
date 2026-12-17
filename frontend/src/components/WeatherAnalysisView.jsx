@@ -52,9 +52,14 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
         aria-label="Wind speed profile along route miles"
       >
         <defs>
+          <linearGradient id="windLineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#ec4899" />
+            <stop offset="50%" stopColor="#a855f7" />
+            <stop offset="100%" stopColor="#22d3ee" />
+          </linearGradient>
           <linearGradient id="windAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6d28d9" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#ec4899" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.04" />
           </linearGradient>
         </defs>
 
@@ -91,8 +96,8 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
         <path
           d={linePath}
           fill="none"
-          stroke="#6d28d9"
-          strokeWidth="2.5"
+          stroke="url(#windLineGrad)"
+          strokeWidth="2.8"
           strokeLinejoin="round"
         />
 
@@ -105,9 +110,9 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
               key={cp.checkpoint_number}
               cx={cx}
               cy={cy}
-              r="4.2"
+              r="4.5"
               fill={meta.color}
-              stroke="#ffffff"
+              stroke="#140c28"
               strokeWidth="1.5"
             >
               <title>
@@ -318,9 +323,9 @@ export default function WeatherAnalysisView({
                       <span
                         className="risk-pill-sm"
                         style={{
-                          backgroundColor: meta.bg,
-                          color: meta.text,
-                          borderColor: meta.border,
+                          backgroundColor: `${meta.color}24`,
+                          color: meta.color,
+                          borderColor: `${meta.color}66`,
                         }}
                       >
                         {cp.risk?.load_escalated && (

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { RISK_META, formatDurationSeconds } from "../utils/riskEngine";
 
-const ROUTE_COLORS = ["#6d28d9", "#0284c7", "#0f766e"];
+const ROUTE_COLORS = ["#ec4899", "#8b5cf6", "#06b6d4"];
 
 export default function RouteComparisonCards({
   routes,
@@ -126,7 +126,7 @@ export default function RouteComparisonCards({
                   <span className="metric-label">Avg Risk Score</span>
                   <strong
                     className="mono-num"
-                    style={{ color: highestMeta.text }}
+                    style={{ color: highestMeta.color }}
                   >
                     {sum.average_risk_score !== null &&
                     sum.average_risk_score !== undefined
@@ -141,7 +141,7 @@ export default function RouteComparisonCards({
                     className="mono-num"
                     style={{
                       color:
-                        sum.severe_risk_miles > 0 ? "#dc2626" : "#14161f",
+                        sum.severe_risk_miles > 0 ? "#fb7185" : "#ffffff",
                     }}
                   >
                     {sum.severe_risk_miles ?? 0} mi
@@ -153,7 +153,7 @@ export default function RouteComparisonCards({
                   <strong
                     className="mono-num"
                     style={{
-                      color: sum.high_risk_miles > 0 ? "#c2410c" : "#14161f",
+                      color: sum.high_risk_miles > 0 ? "#fb923c" : "#ffffff",
                     }}
                   >
                     {sum.high_risk_miles ?? 0} mi
@@ -166,7 +166,7 @@ export default function RouteComparisonCards({
                     className="mono-num"
                     style={{
                       color:
-                        sum.no_travel_checkpoints > 0 ? "#9f1239" : "#15803d",
+                        sum.no_travel_checkpoints > 0 ? "#fb7185" : "#34d399",
                     }}
                   >
                     {sum.no_travel_checkpoints ?? 0} /{" "}
@@ -189,9 +189,9 @@ export default function RouteComparisonCards({
                       key={label}
                       className="cp-pill"
                       style={{
-                        backgroundColor: meta.bg,
-                        color: meta.text,
-                        borderColor: meta.border,
+                        backgroundColor: `${meta.color}24`,
+                        color: meta.color,
+                        borderColor: `${meta.color}66`,
                       }}
                     >
                       {label}: {count ?? 0}

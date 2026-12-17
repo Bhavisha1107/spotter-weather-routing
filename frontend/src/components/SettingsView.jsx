@@ -33,7 +33,7 @@ export default function SettingsView({
             </span>
             <strong
               style={{
-                color: backendHealth?.online ? "#15803d" : "#be123c",
+                color: backendHealth?.online ? "#34d399" : "#fb7185",
               }}
             >
               {backendHealth?.online ? "Online" : "Offline"}

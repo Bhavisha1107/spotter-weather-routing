@@ -18,17 +18,17 @@ import {
   formatUtcTimestamp,
 } from "../utils/riskEngine";
 
-// High-contrast cartographic route colors distinct from weather risk colors
-const ROUTE_COLORS = ["#6d28d9", "#0284c7", "#0f766e"];
+// Vivid route colors distinct from Green/Yellow/Orange/Red weather risks
+const ROUTE_COLORS = ["#ec4899", "#8b5cf6", "#06b6d4"];
 
 const BASEMAPS = {
   light: {
-    label: "Atlas Daylight",
+    label: "Vibrant Map",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
   dark: {
-    label: "Storm Night",
+    label: "Aurora Night",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
@@ -37,15 +37,15 @@ const BASEMAPS = {
 function createPinIcon(label, bgColor, ringColor) {
   return L.divIcon({
     className: "spotter-pin-wrapper",
-    html: `<div class="spotter-pin" style="background:${bgColor};box-shadow:0 0 0 3px ${ringColor}, 0 6px 14px rgba(0,0,0,0.3);">${label}</div>`,
+    html: `<div class="spotter-pin" style="background:${bgColor};box-shadow:0 0 0 3px ${ringColor}, 0 6px 14px rgba(0,0,0,0.4);">${label}</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
   });
 }
 
-const ORIGIN_ICON = createPinIcon("A", "#181424", "#c4b5fd");
-const DEST_ICON = createPinIcon("B", "#be123c", "#ffffff");
+const ORIGIN_ICON = createPinIcon("A", "#7c3aed", "#ffffff");
+const DEST_ICON = createPinIcon("B", "#ec4899", "#ffffff");
 
 function FitBoundsController({ route }) {
   const map = useMap();

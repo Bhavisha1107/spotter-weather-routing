@@ -49,18 +49,18 @@ export default function RouteForm({
     loadNum > 40000
       ? {
           tag: "Heavy Load (> 40,000 lb)",
-          color: "#c2410c",
+          color: "#fb923c",
           hint: "Wind 35–44 mph escalates to Severe; 45–54 mph escalates to No Travel.",
         }
       : loadNum > 30000
         ? {
             tag: "Mid-Heavy Load (> 30,000 lb)",
-            color: "#b45309",
+            color: "#fde047",
             hint: "Wind 45–54 mph escalates to No Travel.",
           }
         : {
             tag: "Standard Load (≤ 30,000 lb)",
-            color: "#6d28d9",
+            color: "#34d399",
             hint: "Standard wind, rain, and snow thresholds apply.",
           };
 
