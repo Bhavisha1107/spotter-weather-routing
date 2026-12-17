@@ -3,25 +3,27 @@
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
   --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Atmospheric Weather-Tracking Palette */
-  --bg-canvas: #070e1a;
-  --bg-sidebar: #050a14;
-  --bg-surface: #0e1a2e;
-  --bg-elevated: #152540;
-  --bg-input: #091324;
-  --bg-radar-bar: #0a1526;
+  /* Bespoke Cartographic Weather Atlas Palette */
+  --bg-canvas: #f2efe8;
+  --bg-sidebar: #181424;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8f6f0;
+  --bg-input: #ffffff;
+  --bg-radar-bar: #fbfaf7;
 
-  --border-subtle: rgba(148, 179, 214, 0.2);
-  --border-focus: #38bdf8;
+  --border-subtle: #dedad0;
+  --border-strong: #c9c3b4;
+  --border-focus: #6d28d9;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #14161f;
+  --text-secondary: #43495b;
+  --text-muted: #646b7e;
 
-  --accent-sky: #38bdf8;
-  --accent-azure: #0ea5e9;
-  --accent-indigo: #818cf8;
-  --accent-coral: #f43f5e;
+  --accent-primary: #6d28d9;
+  --accent-primary-hover: #5b21b6;
+  --accent-soft: #ede9fe;
+  --accent-ink: #4c1d95;
+  --accent-coral: #e11d48;
 
   font-family: var(--font-sans);
   font-size: 15px;
@@ -55,14 +57,14 @@ body,
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(10, 21, 38, 0.55);
+  background: #e9e5dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 179, 214, 0.28);
+  background: #bfb8a8;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.45);
+  background: #8b5cf6;
 }

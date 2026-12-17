@@ -18,17 +18,17 @@ import {
   formatUtcTimestamp,
 } from "../utils/riskEngine";
 
-// Distinct high-contrast weather-corridor colors visible on both Dark & Light basemaps
-const ROUTE_COLORS = ["#38bdf8", "#a78bfa", "#22d3ee"];
+// High-contrast cartographic route colors distinct from weather risk colors
+const ROUTE_COLORS = ["#6d28d9", "#0284c7", "#0f766e"];
 
 const BASEMAPS = {
-  dark: {
-    label: "Storm Radar Dark",
+  light: {
+    label: "Atlas Daylight",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
-  light: {
-    label: "Daylight Sky",
+  dark: {
+    label: "Storm Night",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     attribution: "&copy; OpenStreetMap contributors",
   },
@@ -37,15 +37,15 @@ const BASEMAPS = {
 function createPinIcon(label, bgColor, ringColor) {
   return L.divIcon({
     className: "spotter-pin-wrapper",
-    html: `<div class="spotter-pin" style="background:${bgColor};box-shadow:0 0 0 3px ${ringColor}, 0 6px 14px rgba(0,0,0,0.45);">${label}</div>`,
+    html: `<div class="spotter-pin" style="background:${bgColor};box-shadow:0 0 0 3px ${ringColor}, 0 6px 14px rgba(0,0,0,0.3);">${label}</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
   });
 }
 
-const ORIGIN_ICON = createPinIcon("A", "#070e1a", "#38bdf8");
-const DEST_ICON = createPinIcon("B", "#f43f5e", "#ffffff");
+const ORIGIN_ICON = createPinIcon("A", "#181424", "#c4b5fd");
+const DEST_ICON = createPinIcon("B", "#be123c", "#ffffff");
 
 function FitBoundsController({ route }) {
   const map = useMap();
@@ -76,7 +76,7 @@ export default function RouteMap({
 }) {
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [showAllRoutes, setShowAllRoutes] = useState(true);
-  const [basemapKey, setBasemapKey] = useState("dark");
+  const [basemapKey, setBasemapKey] = useState("light");
 
   const selectedRoute = useMemo(
     () => routes.find((r) => r.id === selectedRouteId) || routes[0] || null,
@@ -281,7 +281,7 @@ export default function RouteMap({
                 center={[cp.lat, cp.lng]}
                 radius={level === "No Travel" || level === "Severe" ? 8.5 : 6.5}
                 pathOptions={{
-                  color: "#070e1a",
+                  color: "#ffffff",
                   weight: 2,
                   fillColor: meta.color,
                   fillOpacity: 0.96,

@@ -53,8 +53,8 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
       >
         <defs>
           <linearGradient id="windAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.03" />
+            <stop offset="0%" stopColor="#6d28d9" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
@@ -91,8 +91,8 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
         <path
           d={linePath}
           fill="none"
-          stroke="#38bdf8"
-          strokeWidth="2.4"
+          stroke="#6d28d9"
+          strokeWidth="2.5"
           strokeLinejoin="round"
         />
 
@@ -105,9 +105,9 @@ function CorridorWindChart({ checkpoints, totalMiles }) {
               key={cp.checkpoint_number}
               cx={cx}
               cy={cy}
-              r="4"
+              r="4.2"
               fill={meta.color}
-              stroke="#070e1a"
+              stroke="#ffffff"
               strokeWidth="1.5"
             >
               <title>
@@ -318,9 +318,9 @@ export default function WeatherAnalysisView({
                       <span
                         className="risk-pill-sm"
                         style={{
-                          backgroundColor: `${meta.color}22`,
-                          color: meta.color,
-                          borderColor: `${meta.color}55`,
+                          backgroundColor: meta.bg,
+                          color: meta.text,
+                          borderColor: meta.border,
                         }}
                       >
                         {cp.risk?.load_escalated && (
